@@ -42,8 +42,11 @@ def check(name):
       if not nx: return []
       if isinstance(nx, str): return [nx]
       return [r["go"] for r in nx]
-  def walk_effects(effs, where, auto_ok=False):
+  def walk_effects(effs, where, auto=False):
       for e in effs or []:
+          if "pay" in e and "on_fail" not in e:
+              # a charge the player didn't pick must say what happens when it fails
+              (err if auto else warn).append(f"{where}: pay '{e.get('label')}' has no on_fail")
           if "schedule" in e and e["schedule"] not in events: err.append(f"{where}: unknown event {e['schedule']}")
           if "cancel" in e and e["cancel"] not in events: err.append(f"{where}: unknown event {e['cancel']}")
           if "tag" in e and e["tag"] not in CATALOG: err.append(f"{where}: tag {e['tag']} not in catalog")
@@ -51,11 +54,10 @@ def check(name):
               for ev in e.get("evidence", []):
                   if ev["tag"] not in CATALOG: err.append(f"{where}: settle evidence tag {ev['tag']} not in catalog")
                   if ev["score"] not in (-1, 0, 1): err.append(f"{where}: settle score must be -1, 0 or 1")
-          if "pay" in e and not auto_ok and "on_fail" not in e: warn.append(f"{where}: automatic charge '{e.get('label')}' has no on_fail (a short balance skips it silently)")
-          for k in ("then", "else", "on_ok", "on_fail"): walk_effects(e.get(k), where, auto_ok)
+          for k in ("then", "else", "on_ok", "on_fail"): walk_effects(e.get(k), where, auto)
   for s in p["meta"]["start"].get("schedule", []):
       if s not in events: err.append(f"start: unknown event {s}")
-  for e in p.get("schedule", []): walk_effects(e.get("then"), "event " + e["id"]); walk_effects(e.get("else"), "event " + e["id"])
+  for e in p.get("schedule", []): walk_effects(e.get("then"), "event " + e["id"], True); walk_effects(e.get("else"), "event " + e["id"], True)
   reach = set(); ids_seen = set()
   for sid, sc in scenes.items():
       if sc.get("room") and sc["room"] not in rooms: err.append(f"{sid}: unknown room {sc['room']} (built-in rooms: {', '.join(sorted(ROOMS))}; or add engine/backgrounds/{sc['room']}/)")
@@ -64,9 +66,12 @@ def check(name):
       if g and g["type"] == "person" and g["who"] not in speakers: err.append(f"{sid}: unknown person {g['who']}")
       for l in sc.get("lines", []):
           if isinstance(l, list) and l[0] not in speakers | {"-", "$", "*", "YOU"}: warn.append(f"{sid}: speaker {l[0]} isn't in the cast (shown without a body)")
-      walk_effects(sc.get("on_enter"), sid)
+      walk_effects(sc.get("on_enter"), sid, True)
       for t in sc.get("tags_after", []):
           if t["tag"] not in CATALOG: err.append(f"{sid}: tag {t['tag']} not in catalog")
+      # shortcut: a free option behind an "if" counts, so a fallback whose "if" never holds slips through; upgrade by evaluating each scene's "if"s across balances
+      if sc.get("choices") and all(c.get("cost") for c in sc["choices"]):
+          err.append(f"{sid}: every option costs money, so a short balance gets stuck; add a free option (it can be shown only when money is short)")
       for c in sc.get("choices", []):
           if not c.get("id"): err.append(f"{sid}: a choice has no id")
           elif c["id"] in ids_seen: err.append(f"{sid}: duplicate option id {c['id']}")
@@ -79,9 +84,6 @@ def check(name):
               if t["tag"] not in CATALOG: err.append(f"{sid}.{c['id']}: tag {t['tag']} not in catalog")
           walk_effects(c.get("effects"), f"{sid}.{c.get('id')}")
           for t in targets(c.get("next") or sc.get("next_after_choice")): reach.add(t)
-      ch = sc.get("choices") or []
-      if ch and all(c.get("cost") not in (None, 0) for c in ch if c.get("if") is None) and any(c.get("cost") not in (None, 0) for c in ch) and not [c for c in ch if c.get("cost") in (None, 0)]:
-          warn.append(f"{sid}: no free option at all (softlock risk)")
       for t in targets(sc.get("next")): reach.add(t)
       if not sc.get("choices") and not sc.get("next") and not sc.get("ui"): err.append(f"{sid}: dead end (no choices, no next)")
   for t in reach:

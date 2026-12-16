@@ -4,7 +4,7 @@
   "title": "Pehli Salary",
   "brand": "AlphaPE · College Set C (engine test)",
   "pitch": "Your first job in Pune. ₹32,000 a month, a probation review, and everyone has a plan for your money.",
-  "content_version": "pehli-salary-setC-0.2",
+  "content_version": "pehli-salary-setC-0.3",
   "tag_catalog_version": "college-v2-draft",
   "set_code": "COLLEGE_S3",
   "audience": "college",
@@ -1709,7 +1709,17 @@
       "var": "commuteAmt"
      },
      "label": "Monthly commute",
-     "cat": "ess"
+     "cat": "ess",
+     "on_fail": [
+      {
+       "say": [
+        [
+         "$",
+         "Monthly commute failed: balance too low."
+        ]
+       ]
+      }
+     ]
     },
     {
      "if": {
@@ -1720,7 +1730,17 @@
       {
        "pay": 2000,
        "label": "Scooter deposit (refundable)",
-       "cat": "ess"
+       "cat": "ess",
+       "on_fail": [
+        {
+         "say": [
+          [
+           "$",
+           "Scooter deposit failed: balance too low."
+          ]
+         ]
+        }
+       ]
       }
      ]
     }
@@ -7027,6 +7047,14 @@
        }
       }
      ]
+    },
+    {
+     "id": "exam_skip",
+     "text": "Not now, I can't pay",
+     "if": {
+      "var": "bal",
+      "lt": 49
+     }
     }
    ],
    "next_after_choice": "e7_commute"
@@ -7636,6 +7664,38 @@
        "score": 1
       }
      ]
+    },
+    {
+     "id": "commute_skip",
+     "text": "I can't pay for a pass",
+     "if": {
+      "any": [
+       {
+        "all": [
+         {
+          "var": "scooter",
+          "eq": ""
+         },
+         {
+          "var": "bal",
+          "lt": 1500
+         }
+        ]
+       },
+       {
+        "all": [
+         {
+          "var": "scooter",
+          "ne": ""
+         },
+         {
+          "var": "bal",
+          "lt": 550
+         }
+        ]
+       }
+      ]
+     }
     }
    ],
    "next_after_choice": "e8_gift",

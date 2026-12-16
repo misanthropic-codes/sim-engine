@@ -2274,7 +2274,8 @@ function run(effects){for(const e of effects||[]){
  if(e.if!==undefined&&("then" in e||"else" in e)){run(test(e.if)?e.then:e.else);continue}
  if("set" in e)S.f[e.set]=typeof e.to==="object"&&e.to!==null&&!Array.isArray(e.to)?num(e.to):e.to;
  else if("add" in e&&typeof e.add==="string")S.f[e.add]=(Number(S.f[e.add])||0)+num(e.by);
- else if("pay" in e){if(!pay(num(e.pay),text(e.label),e.cat))run(e.on_fail);else run(e.on_ok)}
+ else if("pay" in e){if(pay(num(e.pay),text(e.label),e.cat))run(e.on_ok);else if(e.on_fail)run(e.on_fail);
+  else push("bank",`Payment failed: ${text(e.label)}, ${inr(num(e.pay))}. Balance ${inr(S.bal)}.`)}
  else if("credit" in e)credit(num(e.credit),text(e.label));
  else if("schedule" in e)sched(e.schedule,e.day,e.time);
  else if("cancel" in e)S.q=S.q.filter(x=>x.id!==e.cancel);

@@ -135,8 +135,10 @@ def ep1():
     out = []
     out.append(scene("e1_salary", day=1, time="9:00", head="Day 1 · 9 AM · Credited", room="bedroom", remote={"PAPA": "call"},
                      on_enter=[{"credit": SAL, "label": "Salary"},
-                               {"pay": V("commuteAmt"), "label": "Monthly commute", "cat": "ess"},
-                               {"if": V("scooter", eq="rent"), "then": [{"pay": 2000, "label": "Scooter deposit (refundable)", "cat": "ess"}]}],
+                               {"pay": V("commuteAmt"), "label": "Monthly commute", "cat": "ess",
+                                "on_fail": [{"say": [["$", "Monthly commute failed: balance too low."]]}]},
+                               {"if": V("scooter", eq="rent"), "then": [{"pay": 2000, "label": "Scooter deposit (refundable)", "cat": "ess",
+                                "on_fail": [{"say": [["$", "Scooter deposit failed: balance too low."]]}]}]}],
                      lines=[("$", "Credited: ₹32,000 · Salary."), ("$", "Monthly commute charged."),
                             ("PAPA", "{g:Beta|Beti}, first salary! Don't worry about the ₹10,000 for the laptop. Whenever.", "happy")],
                      gate=PHONE("Phone"), q="Papa lent you ₹10,000 last month. When will you pay him back?",
@@ -488,7 +490,8 @@ def ep678():
                               choice("pay_in_15_days", "Pay in 15 days (₹49 fee now)", [R("RJ.leverage", -1, "pay-later when cash covered it", V("bal", gte={"add": [V("newExam"), V("chgFee")]})),
                                                                                          R("RJ.leverage", 0, "pay-later when cash didn't cover it", V("bal", lt={"add": [V("newExam"), V("chgFee")]})),
                                                                                          R("RJ.understanding", 1, "opened the fee terms", seen("e72_terms"))],
-                                     cost=49, label="Exam pay-later fee", effects=[{"set": "exam", "to": "before_review"}, {"set": "examLater", "to": V("newExam")}])],
+                                     cost=49, label="Exam pay-later fee", effects=[{"set": "exam", "to": "before_review"}, {"set": "examLater", "to": V("newExam")}]),
+                              choice("exam_skip", "Not now, I can't pay", cond=V("bal", lt=49))],
                      nxt="e7_commute"))
     need_ok = lambda: {"any": [V("exam", ne="none"), V("bal", gte=2200)]}
     need_bad = lambda: {"all": [V("exam", eq="none"), V("bal", lt=2200)]}
@@ -509,7 +512,9 @@ def ep678():
                                   R("RJ.understanding", 1, "read the EasyEMI terms", seen("e73_emi")), R("VE.terms", 1, "read the EasyEMI terms", seen("e73_emi"))],
                                      cost=2549, label="EasyEMI fee + fuel", effects=[{"set": "newCommute", "to": "emi"}], cond=V("scooter", ne="emi")),
                               choice("keep_own", "Keep my scooter, fuel ₹550", aff("kept own scooter") + [R("VE.proportion", 1, "kept own scooter")], cost=550, label="Fuel",
-                                     effects=[{"set": "newCommute", "to": "keep_own"}], cond=V("scooter", ne=""))],
+                                     effects=[{"set": "newCommute", "to": "keep_own"}], cond=V("scooter", ne="")),
+                              choice("commute_skip", "I can't pay for a pass", cond={"any": [{"all": [V("scooter", eq=""), V("bal", lt=1500)]},
+                                                                                             {"all": [V("scooter", ne=""), V("bal", lt=550)]}]})],
                      afters=[after("VE.investigate", 1, "opened the condition panel", seen("e73_condition"))], nxt="e8_gift"))
     ex_ok = {"any": [V("exam", ne="none"), V("bal", gte=2200)]}
     gift = lambda gid, txt, amt, ic, nxt=None: choice(gid, txt, [R("IC.offer", ic, gid), R("PL.allocation", 1, "gift leaves the exam covered", ex_ok)] +
@@ -600,7 +605,7 @@ def build():
     return {
         "meta": {"id": "pehli-salary", "title": "Pehli Salary", "brand": "AlphaPE · College Set C (engine test)",
                  "pitch": "Your first job in Pune. ₹32,000 a month, a probation review, and everyone has a plan for your money.",
-                 "content_version": "pehli-salary-setC-0.2", "tag_catalog_version": "college-v2-draft", "set_code": "COLLEGE_S3", "audience": "college",
+                 "content_version": "pehli-salary-setC-0.3", "tag_catalog_version": "college-v2-draft", "set_code": "COLLEGE_S3", "audience": "college",
                  "start": {"day": 1, "time": "7:00", "balance": 0, "schedule": ["rentDeadline", "wlRefund"]}, "start_scene": "e0_flat",
                  "countdown": {"day": 26, "label": "your review"}},
         "cast": [{"id": "you", "bio": "24. First job in Pune. ₹32,000 a month, fixed."},
