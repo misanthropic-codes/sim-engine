@@ -15,7 +15,8 @@ runs = sorted(glob.glob(os.path.join(ENGINE, "reports", "verification", "runs", 
 assert runs, "no recorded pehli_kamaai runs"
 for f in runs:  # every recorded browser run ends exactly where the game ended it
     d, r = json.load(open(f)), replay(json.load(open(f))["events"])
-    strip = lambda fl: {k: v for k, v in fl.items() if k != "looked"}
+    # the avatar is telemetry the game doesn't send; validate.py keeps it to words, so state matches without it
+    strip = lambda fl: {k: v for k, v in fl.items() if k not in ("looked", "avatar")}
     assert r["ok"], (f, r["problems"])
     assert (r["final"]["bal"], r["final"]["ending"], r["final"]["ledger"], strip(r["final"]["f"])) == \
            (d["bal"], d["ending"], d["ledger"], strip(d["f"])), f
@@ -25,6 +26,6 @@ forged = [dict(e, payload={**e["payload"], "balance_before": 10 ** 7}) if "balan
 assert replay(forged)["final"]["bal"] == replay(ev)["final"]["bal"], "client balances must be ignored"
 
 fake = [dict(e) for e in ev]
-next(e for e in fake if e["event_type"] == "option_chosen")["option_id"] = "made_up"
+next(e for e in fake if e["event_type"] in ("option_chosen", "choice_committed"))["option_id"] = "made_up"
 assert any("was not on screen" in p for p in replay(fake)["problems"]), "an option never shown must be flagged"
 print("ok")

@@ -45,6 +45,7 @@ def asset(f):
 
 def build(name):
     pack = packlib.load(name)
+    strip_scoring(pack)
     # custom art, baked into the page as data URIs; the story itself keeps no file paths
     ASSETS = {'chars': {}, 'rooms': {}}
     for c in pack['cast']:
@@ -164,6 +165,16 @@ def build(name):
     dest = os.path.join(packlib.BUILDS, os.path.basename(packlib.story_path(name))[:-5] + '.html')
     open(dest, 'w').write(out)
     print(f'{os.path.relpath(dest)}  ({len(out) // 1024} KB)')
+
+
+def strip_scoring(x):
+    """Scoring rules stay on the server (content/engine_stories); the player's copy carries only story and choices."""
+    if isinstance(x, list):
+        for y in x: strip_scoring(y)
+    elif isinstance(x, dict):
+        for k in ('evidence', 'evidence_after'): x.pop(k, None)
+        if 'tag' in x and isinstance(x.get('note'), str): x['note'] = re.sub(r'^\[[+-]?\d\]\s*', '', x['note'])
+        for y in x.values(): strip_scoring(y)
 
 
 if __name__ == '__main__':
