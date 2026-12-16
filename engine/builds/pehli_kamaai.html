@@ -2064,7 +2064,7 @@ const CH={
 };
 const PANTS={zoya:"#3a2a40",ari:"#2f3550",rehan:"#2a2420",mira:"#5a3a2a",mini:"#c48a60",you:"#2a2430",youF:"#3a2a40"};
 const legs=id=>{const p=PANTS[id]||"#2a2430",bare=id==="mini";return `<g class="legs"><rect class="lg l" x="84" y="396" width="32" height="${bare?170:196}" rx="12" fill="${p}"/><rect class="lg r" x="124" y="396" width="32" height="${bare?170:196}" rx="12" fill="${p}"/>${bare?`<rect x="84" y="540" width="32" height="26" fill="#fff"/><rect x="124" y="540" width="32" height="26" fill="#fff"/>`:""}<ellipse cx="96" cy="${bare?572:596}" rx="24" ry="11" fill="#1d1216"/><ellipse cx="144" cy="${bare?572:596}" rx="24" ry="11" fill="#1d1216"/></g>`};
-const charSVG=(id,full,ex)=>{const c=CH[id];CUR_EX=ex||"happy";return full?`<svg viewBox="0 0 240 612" role="img" aria-label="${c.n}">${c.custom?"":legs(id)}${c.svg()}</svg>`:`<svg viewBox="0 0 240 420" role="img" aria-label="${c.n}">${c.svg()}</svg>`};
+const charSVG=(id,full,ex)=>{const c=CH[id];CUR_EX=ex||"neutral";return full?`<svg viewBox="0 0 240 612" role="img" aria-label="${c.n}">${c.custom?"":legs(id)}${c.svg()}</svg>`:`<svg viewBox="0 0 240 420" role="img" aria-label="${c.n}">${c.svg()}</svg>`};
 
 /* ---------- backgrounds 1600x900, drawn per time of day ---------- */
 let uid=0;
@@ -2271,7 +2271,8 @@ function run(effects){for(const e of effects||[]){
  if(e.if!==undefined&&("then" in e||"else" in e)){run(test(e.if)?e.then:e.else);continue}
  if("set" in e)S.f[e.set]=typeof e.to==="object"&&e.to!==null&&!Array.isArray(e.to)?num(e.to):e.to;
  else if("add" in e&&typeof e.add==="string")S.f[e.add]=(Number(S.f[e.add])||0)+num(e.by);
- else if("pay" in e){if(!pay(num(e.pay),text(e.label),e.cat))run(e.on_fail);else run(e.on_ok)}
+ else if("pay" in e){if(pay(num(e.pay),text(e.label),e.cat))run(e.on_ok);else if(e.on_fail)run(e.on_fail);
+  else push("bank",`Payment failed: ${text(e.label)}, ${inr(num(e.pay))}. Balance ${inr(S.bal)}.`)}
  else if("credit" in e)credit(num(e.credit),text(e.label));
  else if("schedule" in e)sched(e.schedule,e.day,e.time);
  else if("cancel" in e)S.q=S.q.filter(x=>x.id!==e.cancel);
