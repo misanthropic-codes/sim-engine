@@ -29,26 +29,168 @@ FAM = ['PL', 'VE', 'IC', 'RJ', 'FT', 'AD']
 BT = {'ImpulseControl': 'IC', 'Planning': 'PL', 'Verification': 'VE', 'RiskJudgement': 'RJ', 'FollowThrough': 'FT', 'Adaptability': 'AD'}
 
 
-def evidence_rows(p):
-    """(scene, option, tag, score, kind, condition) from the story: choice evidence + panel-conditional evidence."""
+def panel_only(c):
+    if isinstance(c, dict):
+        if 'seen' in c: return True
+        for k in ('any', 'all'):
+            if k in c: return all(panel_only(x) for x in c[k])
+        if 'not' in c: return panel_only(c['not'])
+    return False
+
+
+def kind_of(cond):
+    return 'choice' if cond is None else 'process' if panel_only(cond) else 'state'
+
+
+def evidence_rows(p, kinds=('choice', 'process')):
+    """(scene, option, tag, score, kind, condition): choice evidence (optionally conditional) + scene evidence_after.
+    kind: choice (fixed) | process (depends on panels opened) | state (depends on game state). The backend and
+    AlphaEngine catalogues can hold choice + process rows; state rows need the facts scorer."""
     rows = []
     for sid, sc in p['scenes'].items():
         for c in sc.get('choices') or []:
-            for ev in c.get('evidence') or []:
-                rows.append((sid, c['id'], ev['tag'], ev['score'], 'choice', None))
-            for ev in sc.get('evidence_after') or []:
-                rows.append((sid, c['id'], ev['tag'], ev['score'], 'process', ev.get('if')))
+            for ev in (c.get('evidence') or []) + (sc.get('evidence_after') or []):
+                k = kind_of(ev.get('if'))
+                if k in kinds: rows.append((sid, c['id'], ev['tag'], ev['score'], k, ev.get('if')))
     return rows
+
+
+def outcome_rows(p):
+    """(obligation_id, status, tag, score) from every settle effect in the timed checks."""
+    out = []
+    def walk(effs):
+        for e in effs or []:
+            if 'settle' in e:
+                for ev in e.get('evidence') or []: out.append((e['settle'], e.get('status', 'settled'), ev['tag'], ev['score']))
+            for k in ('then', 'else', 'on_ok', 'on_fail'): walk(e.get(k))
+    for ev in p.get('schedule') or []: walk(ev.get('then')); walk(ev.get('else'))
+    return sorted(set(out))
+
+
+def _num(x, v):
+    if isinstance(x, (int, float)): return x
+    if x is None: return 0
+    if isinstance(x, str): return float(v.get(x) or 0)
+    if 'var' in x: return float(v.get(x['var']) or 0)
+    if 'add' in x: return sum(_num(y, v) for y in x['add'])
+    if 'sub' in x: return _num(x['sub'][0], v) - sum(_num(y, v) for y in x['sub'][1:])
+    if 'mul' in x:
+        r = 1
+        for y in x['mul']: r *= _num(y, v)
+        return r
+    if 'min' in x: return min(_num(y, v) for y in x['min'])
+    if 'max' in x: return max(_num(y, v) for y in x['max'])
+    return 0
+
+
+def eval_cond(c, facts):
+    """The runtime's test(), run on the facts reported with the choice (vars + panels opened)."""
+    v, panels = (facts or {}).get('vars') or {}, set((facts or {}).get('panels') or [])
+    if c is None: return True
+    if isinstance(c, str): return bool(v.get(c))
+    if 'all' in c: return all(eval_cond(x, facts) for x in c['all'])
+    if 'any' in c: return any(eval_cond(x, facts) for x in c['any'])
+    if 'not' in c: return not eval_cond(c['not'], facts)
+    if 'seen' in c: return c['seen'] in panels
+    val = v.get(c.get('var'))
+    if 'eq' in c: return val == c['eq']
+    if 'ne' in c: return val != c['ne']
+    if 'in' in c: return val in c['in']
+    for op, f in (('gt', lambda a, b: a > b), ('gte', lambda a, b: a >= b), ('lt', lambda a, b: a < b), ('lte', lambda a, b: a <= b)):
+        if op in c: return f(float(val or 0), _num(c[op], v))
+    return bool(val)
+
+
+BACK = {'attempt_started': 'run_started', 'attempt_completed': 'run_completed', 'scene_rendered': 'choice_presented',
+        'choice_committed': 'option_chosen', 'payment_failed': 'payment_declined', 'self_report_answered': 'episode_reflection'}
+
+
+def normalize(d):
+    """A run in either format -> the engine's own event names, contract stream first, telemetry marked _tel.
+    Keeps the raw contract stream in d['contract'] for contract checks."""
+    ev = d['events']
+    if any(e['event_type'] in BACK or e['event_type'] == 'money_path_updated' for e in ev) or d.get('telemetry'):
+        d['contract'] = ev
+        out = []
+        for e in ev:
+            e = dict(e); t = e['event_type']
+            if t == 'money_path_updated' and 'amount' in (e.get('payload') or {}): t = 'money_received'
+            e['event_type'] = BACK.get(t, t); out.append(e)
+        for e in d.get('telemetry') or []:
+            e = dict(e); e['_tel'] = True; e['client_seq'] = 10 ** 6 + e['client_seq']; out.append(e)
+        d['events'] = out
+    return d
+
+
+def score_facts(p, events):
+    """Every rule, scored from what the engine reports: exposure chances as the engines count them, the chosen
+    option's rows (fixed, panel and state conditions) evaluated on choice_committed.facts, and timed outcomes
+    from obligation_settled. This is what AlphaEngine would score once it evaluates story conditions."""
+    rows = evidence_rows(p, kinds=('choice', 'process', 'state'))
+    can = collections.defaultdict(set)
+    for sid, oid, tag, sc, kind, cond in rows: can[(sid, oid)].add(tag)
+    chances, net = collections.Counter(), collections.Counter()
+    shown = {}
+    for e in sorted(events, key=lambda e: e['client_seq']):
+        if e.get('_tel'): continue
+        if e['event_type'] == 'choice_presented' and e['scene_id'] in p['scenes']:
+            shown.setdefault(e['scene_id'], [o['option_id'] for o in e['options_rendered'] or []])
+        if e['event_type'] == 'option_chosen' and e['scene_id'] in p['scenes']:
+            facts = (e.get('payload') or {}).get('facts')
+            if facts is None: continue
+            per = {}
+            for s2, o2, tag, sc, kind, cond in rows:
+                if s2 == e['scene_id'] and o2 == e['option_id'] and eval_cond(cond, facts):
+                    per[tag] = max(-1, min(1, per.get(tag, 0) + sc)) if tag in per else sc
+            for t, v in per.items(): net[t] += v
+        if e['event_type'] == 'obligation_settled':
+            pl = e.get('payload') or {}
+            for ob, st, tag, sc in outcome_rows(p):
+                if ob == pl.get('obligation_id') and st == pl.get('status'): net[tag] += sc; chances[tag] += 1
+    for sid, vis in shown.items():
+        for t in set().union(*[can[(sid, o)] for o in vis]) if vis else set(): chances[t] += 1
+    return tags_to_traits({t: (net[t], chances[t]) for t in set(chances) | set(net)})
 
 
 def seen_holds(cond, opened):
     if cond is None: return True
     if 'seen' in cond: return cond['seen'] in opened
     if 'not' in cond: return not seen_holds(cond['not'], opened)
+    if 'any' in cond: return any(seen_holds(c, opened) for c in cond['any'])
+    if 'all' in cond: return all(seen_holds(c, opened) for c in cond['all'])
     raise ValueError(cond)
 
 
-AE_COND = lambda cond: '' if cond is None else ('any_inspect_tap_logged' if 'seen' in cond else 'no_inspect_tap_yet')
+def AE_COND(cond):
+    """AlphaEngine has one panel vocabulary (inspect / not yet); a negated condition maps to 'not yet'.
+    Counting conditions (exactly one panel, two or more) have no equivalent and are approximated."""
+    if cond is None: return ''
+    return 'no_inspect_tap_yet' if 'not' in cond else 'any_inspect_tap_logged'
+
+
+import re as _re
+_NOTE = _re.compile(r'^\[([+-]?\d)\]')
+
+
+def score_runtime(p, events):
+    """The story's full scoring intent: runtime tags whose note starts with [+1] / [0] / [-1]
+    (choice tags, scene tags_after and timed-check outcomes). One note = one chance."""
+    tags = collections.defaultdict(lambda: [0, 0])
+    ev = sorted(events, key=lambda e: e['client_seq'])
+    for e in ev:
+        if e['event_type'] != 'tag_observed': continue
+        m = _NOTE.match((e.get('payload') or {}).get('note') or '')
+        if not m: continue
+        t = e['payload']['tag']; tags[t][0] += int(m.group(1)); tags[t][1] += 1
+    # a rule whose condition didn't hold (e.g. "+1 if the terms were opened") is still a chance: 0, never missing
+    picks = [i for i, e in enumerate(ev) if e['event_type'] == 'option_chosen' and e.get('scene_id') in p['scenes']]
+    for k, i in enumerate(picks):
+        e = ev[i]; sc = p['scenes'][e['scene_id']]
+        c = next((c for c in sc.get('choices') or [] if c['id'] == e['option_id']), {})
+        mentioned = {t['tag'] for t in (c.get('tags') or []) + (sc.get('tags_after') or []) if _NOTE.match(t.get('note') or '')}
+        fired = {x['payload']['tag'] for x in ev if x['event_type'] == 'tag_observed' and x.get('scene_id') == e['scene_id']}
+        for t in mentioned - fired: tags[t][1] += 1
+    return tags_to_traits({t: tuple(v) for t, v in tags.items()})
 
 
 # ---------------- scorers ----------------
@@ -71,7 +213,7 @@ def score_spec(p, events):
     for sid, oid in chosen.items():
         per = {}
         for s2, o2, tag, sc, kind, cond in rows:
-            if s2 == sid and o2 == oid and seen_holds(cond, opened[sid]):
+            if s2 == sid and o2 == oid and seen_holds(cond, opened[sid]):  # rows are choice/process only
                 per[tag] = max(-1, min(1, per.get(tag, 0) + sc)) if tag in per else sc
         for t, v in per.items(): net[t] += v
     return tags_to_traits({t: (net[t], chances[t]) for t in set(chances) | set(net)})
@@ -112,8 +254,8 @@ def backend_catalog(p, folder):
         if not sc.get('choices'): continue
         opts = []
         for c in sc['choices']:
-            scores = [{'tag_id': ev['tag'], 'score': ev['score']} for ev in c.get('evidence') or []]
-            scores += [{'tag_id': ev['tag'], 'score': ev['score'], 'when': AE_COND(ev.get('if'))} for ev in sc.get('evidence_after') or []]
+            scores = [dict({'tag_id': ev['tag'], 'score': ev['score']}, **({'when': AE_COND(ev['if'])} if ev.get('if') else {}))
+                      for ev in (c.get('evidence') or []) + (sc.get('evidence_after') or []) if kind_of(ev.get('if')) != 'state']
             opts.append({'option_id': f'{sid}-{c["id"]}', 'label': c['text'], 'scores': scores})
         scenes.append({'choice_point_id': sid, 'interaction_type': 'scored_choice', 'options': opts})
     for d in range(1, 9):
@@ -159,6 +301,7 @@ def adapt(p, events, person):
     last_bal = p['meta']['start'].get('balance', 0)
     rendered_at = {}
     for e in ordered:
+        if e.get('_tel'): unmapped[e['event_type'] + ' (telemetry)'] += 1; continue
         t = MAP.get(e['event_type'])
         if not t: unmapped[e['event_type']] += 1; continue
         pl = dict(e.get('payload') or {})
@@ -171,7 +314,7 @@ def adapt(p, events, person):
             pl.update(option_ids_in_display_order=[o['option_id'] for o in e['options_rendered'] or []], balance=pl.get('balance', last_bal),
                       obligations_due=0, panels=[x['id'] for x in p['scenes'][sc].get('panels') or []])
             rendered_at[sc] = step
-        if t in ('panel_opened', 'panel_closed'):
+        if t in ('panel_opened', 'panel_closed'):  # ponytail: AlphaEngine only knows panel ids terms/inspect/ask*
             pl.update(panel_id='inspect', story_panel=pl.get('panel'), dwell_ms=pl.get('ms_open', 0))
         if t == 'choice_committed':
             if sc not in p['scenes']: unmapped['option_chosen(non-story screen)'] += 1; continue
@@ -202,7 +345,7 @@ def ae_catalogue(p, path):
 def check_run(p, d):
     ev = sorted(d['events'], key=lambda e: e['client_seq'])
     probs = []
-    seqs = [e['client_seq'] for e in ev]
+    seqs = [e['client_seq'] for e in ev if not e.get('_tel')]
     if seqs != list(range(seqs[0], seqs[0] + len(seqs))): probs.append('client_seq has gaps or repeats')
     if len({e['event_id'] for e in ev}) != len(ev): probs.append('duplicate event_id')
     if len({e['attempt_id'] for e in ev}) != 1: probs.append('more than one attempt_id')
@@ -251,7 +394,7 @@ def check_run(p, d):
 
 def main(name):
     p = packlib.load(name)
-    runs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(REPORTS, 'runs', name, '*.json')))]
+    runs = [normalize(json.load(open(f))) for f in sorted(glob.glob(os.path.join(REPORTS, 'runs', name, '*.json')))]
     out = os.path.join(REPORTS, name); os.makedirs(out, exist_ok=True)
     R = {'story': name, 'content_version': p['meta']['content_version'], 'alpha_engine': alpha_engine.__version__,
          'engine_version': alpha_engine.ENGINE_VERSION, 'runs': len(runs)}
@@ -277,16 +420,16 @@ def main(name):
     for i, d in enumerate(runs):
         c = check_run(p, d)
         person = str(uuidlib.uuid5(uuidlib.NAMESPACE_URL, f'{name}-{i}'))
-        for e in d['events']:
+        for e in d.get('contract') or [x for x in d['events'] if not x.get('_tel')]:
             for err in raw_valid(e): raw_invalid[err] += 1
             raw_any[e['event_type']] = raw_any.get(e['event_type'], 0) + (1 if raw_valid(e) else 0)
         rows_ok, unm, inv = adapt(p, d['events'], person)
         unmapped_all.update(unm); adapt_invalid += inv; all_rows += rows_ok
         for sc, oid in c['chosen']: option_hits[(sc, oid)] += 1; scenes_seen[sc] += 1
         endings[d['ending']] += 1
-        sp, rp, be = score_spec(p, d['events']), score_repo(p, d['events']), score_backend(p, d['events'], ver)
+        sp, rp, be, rt, fx = score_spec(p, d['events']), score_repo(p, d['events']), score_backend(p, d['events'], ver), score_runtime(p, d['events']), score_facts(p, d['events'])
         per.append({'run': i, 'avatar': d['f'].get('avatar'), 'ending': d['ending'], 'balance': d['bal'], **{k: v for k, v in c.items() if k != 'chosen'},
-                    'spec': sp, 'repo': rp, 'backend': be, 'attempt_id': d['events'][0]['attempt_id'], 'person': person})
+                    'spec': sp, 'repo': rp, 'backend': be, 'runtime': rt, 'facts': fx, 'attempt_id': d['events'][0]['attempt_id'], 'person': person})
     # AlphaEngine on every run at once
     evdf = pd.DataFrame(all_rows)
     tables = run_pipeline(evdf, cat, run_id='verify-' + name, with_v0=False)
@@ -313,8 +456,16 @@ def main(name):
                 if (x.get('net'), x.get('chances')) == (y.get('net'), y.get('chances')): same += 1
                 elif len(diffs) < 6: diffs.append({'run': r['run'], 'trait': f, a: (x.get('net'), x.get('chances')), b: (y.get('net'), y.get('chances'))})
         return {'trait_rows': tot, 'identical_net_and_chances': same, 'examples': diffs}
-    R['agreement'] = {'note': 'spec = independent recompute; repo = engine/tools/score.py', 'spec_vs_backend': agree('spec', 'backend', ''), 'spec_vs_alpha': agree('spec', 'alpha', ''),
-                      'backend_vs_alpha': agree('backend', 'alpha', ''), 'spec_vs_repo_score_py': agree('spec', 'repo', '')}
+    R['agreement'] = {'note': 'runtime = full scoring intent from [+1]/[0]/[-1] tag notes; spec = recompute of the catalogue layer; repo = engine/tools/score.py', 'spec_vs_backend': agree('spec', 'backend', ''), 'spec_vs_alpha': agree('spec', 'alpha', ''),
+                      'backend_vs_alpha': agree('backend', 'alpha', ''), 'spec_vs_repo_score_py': agree('spec', 'repo', ''), 'runtime_vs_spec': agree('runtime', 'spec', ''), 'runtime_vs_backend': agree('runtime', 'backend', ''), 'runtime_vs_alpha': agree('runtime', 'alpha', ''), 'runtime_vs_facts': agree('runtime', 'facts', '')}
+    def tag_agree(a, b):
+        out = {}
+        for t in sorted({t for r in per for t in r[a]['tags']} | {t for r in per for t in r[b]['tags']}):
+            same = sum((r[a]['tags'].get(t, {}).get('net', 0), r[a]['tags'].get(t, {}).get('chances', 0)) ==
+                       (r[b]['tags'].get(t, {}).get('net', 0), r[b]['tags'].get(t, {}).get('chances', 0)) for r in per)
+            out[t] = f'{same}/{len(per)}'
+        return out
+    R['tag_agreement'] = {'runtime_vs_facts': tag_agree('runtime', 'facts'), 'runtime_vs_backend': tag_agree('runtime', 'backend'), 'runtime_vs_alpha': tag_agree('runtime', 'alpha'), 'runtime_vs_spec': tag_agree('runtime', 'spec')}
     R['backend_skipped_rules'] = collections.Counter(f'{s["tag_id"]} when {s["when"]}' for r in per for s in r['backend']['skipped']).most_common(8)
     R['runs_detail'] = per
     json.dump(R, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1, default=str)
@@ -325,7 +476,7 @@ def main(name):
     pd.DataFrame([{'run': r['run'], 'trait': f, 'scorer': sc, 'net': r[sc]['traits'].get(f, {}).get('net'),
                    'chances': r[sc]['traits'].get(f, {}).get('chances'), 'score': r[sc]['traits'].get(f, {}).get('score'),
                    'band': r[sc]['traits'].get(f, {}).get('band'), 'enough': r[sc]['traits'].get(f, {}).get('enough')}
-                  for r in per for f in FAM for sc in ('spec', 'backend', 'alpha', 'repo')]).to_csv(os.path.join(out, 'traits_by_scorer.csv'), index=False)
+                  for r in per for f in FAM for sc in ('runtime', 'facts', 'spec', 'backend', 'alpha', 'repo')]).to_csv(os.path.join(out, 'traits_by_scorer.csv'), index=False)
     pd.DataFrame([{'scene_id': s, 'option_id': c['id'], 'times_chosen': option_hits.get((s, c['id']), 0)}
                   for s, sc in p['scenes'].items() for c in sc.get('choices') or []]).to_csv(os.path.join(out, 'option_coverage.csv'), index=False)
     print(json.dumps({k: v for k, v in R.items() if k != 'runs_detail'}, ensure_ascii=False, indent=1, default=str)[:6000])

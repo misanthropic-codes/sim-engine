@@ -12,6 +12,9 @@
    Effect:     {"set":"x","to":N} {"add":"x","by":N} {"pay":N,"label":"..","cat":"ess|non","on_fail":[..]}
                {"credit":N,"label":".."} {"schedule":"eventId"} {"cancel":"eventId"} {"say":[[speaker,text]..]}
                {"tag":"PL.obligation","note":".."} {"if":cond,"then":[..],"else":[..]}
+               {"settle":"promise_d3","status":"kept","evidence":[{"tag":"FT.adherence","score":1}]}  (a timed outcome)
+   Evidence:   {"tag":"VE.terms","score":1,"if":cond}: "if" is optional; the server evaluates it from the
+               facts reported with the choice (facts() below), so state- and panel-dependent scores work
 */
 const P=window.STORY;
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
@@ -56,7 +59,17 @@ function run(effects){for(const e of effects||[]){
  else if("schedule" in e)sched(e.schedule,e.day,e.time);
  else if("cancel" in e)S.q=S.q.filter(x=>x.id!==e.cancel);
  else if("say" in e)say(e.say);
- else if("tag" in e)tag(e.tag,text(e.note))}}
+ else if("tag" in e)tag(e.tag,text(e.note))
+ else if("settle" in e)H("settle",{id:e.settle,status:e.status||"settled"})}}
+
+/* ---------- facts: the state an option's scoring conditions read, reported with the choice so the
+   server can evaluate the story's conditions itself (the client reports facts, never scores) ---------- */
+function refs(c,o){if(c==null)return o;if(typeof c==="string"){o.v.add(c);return o}["all","any"].forEach(k=>(c[k]||[]).forEach(x=>refs(x,o)));if(c.not)refs(c.not,o);
+ if(c.seen)o.p.add(c.seen);if(c.var!==undefined)o.v.add(c.var);["eq","ne","gt","gte","lt","lte"].forEach(k=>nrefs(c[k],o));return o}
+function nrefs(x,o){if(x==null||typeof x!=="object")return;if(x.var!==undefined)o.v.add(x.var);["add","sub","min","max","mul"].forEach(k=>(x[k]||[]).forEach(y=>nrefs(y,o)))}
+function facts(sid,oid){const sc=P.scenes[sid];if(!sc)return null;const c=(sc.choices||[]).find(x=>x.id===oid)||{};const o={v:new Set(["bal"]),p:new Set()};
+ (c.evidence||[]).concat(sc.evidence_after||[]).forEach(r=>refs(r.if,o));const vars={};o.v.forEach(k=>{if(!k.startsWith("seen."))vars[k]=get(k)});
+ return {vars,panels:[...o.p].filter(id=>S.f["p_"+id])}}
 
 /* ---------- scheduler: story events that fire when the clock passes them ---------- */
 const EVT=Object.fromEntries((P.schedule||[]).map(e=>[e.id,e]));
@@ -87,5 +100,5 @@ window.GW_N=N;
 window.GW={get S(){return S},inr,push,note:t=>push("sys",t),bank:t=>push("bank",t),tag,pay,credit,advance,save,clock,
  sched:(id,d,t)=>sched(id,d,t),flash(){const v=flashT;flashT=0;return v},reset(){S=fresh();try{localStorage.removeItem(KEY)}catch(e){}(P.meta.start.schedule||[]).forEach(id=>sched(id))}};
 if(!S.started&&!S.q.length)(P.meta.start.schedule||[]).forEach(id=>sched(id));
-window.GW_RT={P,N,BGMAP,APP,REMOTE,GATEB,GATEP,test,text,num,get,EVT};
+window.GW_RT={P,N,BGMAP,APP,REMOTE,GATEB,GATEP,test,text,num,get,EVT,facts};
 }

@@ -114,7 +114,7 @@ def build(name):
     # ---------- data layer ----------
     data = read(WORLD, 'data.js')
     data = sub(data, 'content_version:"ghar-wapsi-setB-demo-0.4"', 'content_version:PACK.meta.content_version')
-    data = sub(data, 'file:"ghar-wapsi"', 'file:PACK.meta.id')
+    data = sub(data, 'file:"ghar-wapsi",form_id:"ghar-wapsi"', 'file:PACK.meta.id,form_id:PACK.meta.id')
     data = sub(data, 'function exportBundle(){const s=S(),r=run();return {run:{attempt_id:r.attempt_id,', 'function exportBundle(){const s=S(),r=run();return {run:{story:PACK.meta.id,tag_catalog_version:PACK.meta.tag_catalog_version||null,attempt_id:r.attempt_id,')
     data = sub(data, 'ending:s.f.arrival||null', 'ending:(PACK.endings.find(e=>RT.test(e.if))||{}).id||null')
 

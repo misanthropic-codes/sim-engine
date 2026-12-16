@@ -50,6 +50,10 @@ def check(name):
           if "schedule" in e and e["schedule"] not in events: err.append(f"{where}: unknown event {e['schedule']}")
           if "cancel" in e and e["cancel"] not in events: err.append(f"{where}: unknown event {e['cancel']}")
           if "tag" in e and e["tag"] not in CATALOG: err.append(f"{where}: tag {e['tag']} not in catalog")
+          if "settle" in e:
+              for ev in e.get("evidence", []):
+                  if ev["tag"] not in CATALOG: err.append(f"{where}: settle evidence tag {ev['tag']} not in catalog")
+                  if ev["score"] not in (-1, 0, 1): err.append(f"{where}: settle score must be -1, 0 or 1")
           for k in ("then", "else", "on_ok", "on_fail"): walk_effects(e.get(k), where, auto)
   for s in p["meta"]["start"].get("schedule", []):
       if s not in events: err.append(f"start: unknown event {s}")
