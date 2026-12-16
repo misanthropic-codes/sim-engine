@@ -4,7 +4,7 @@
     "title": "Laptop Fund",
     "brand": "An AlphaPE engine test story",
     "pitch": "Twenty-one days to save for the laptop you need for final year. A student offer, a roommate who loves deals, and a lot of 'limited time only'.",
-    "content_version": "laptop-fund-0.2",
+    "content_version": "laptop-fund-0.3",
     "tag_catalog_version": "college-v2-draft",
     "audience": "college",
     "start": {
@@ -1516,6 +1516,11 @@
               "score": 0
             }
           ]
+        },
+        {
+          "id": "din_skip",
+          "text": "Skip it, I'm out of money",
+          "if": { "var": "bal", "lt": 40 }
         }
       ],
       "next_after_choice": "s9"

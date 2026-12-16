@@ -65,6 +65,9 @@ def check(name):
       walk_effects(sc.get("on_enter"), sid, True)
       for t in sc.get("tags_after", []):
           if t["tag"] not in CATALOG: err.append(f"{sid}: tag {t['tag']} not in catalog")
+      # shortcut: a free option behind an "if" counts, so a fallback whose "if" never holds slips through; upgrade by evaluating each scene's "if"s across balances
+      if sc.get("choices") and all(c.get("cost") for c in sc["choices"]):
+          err.append(f"{sid}: every option costs money, so a short balance gets stuck; add a free option (it can be shown only when money is short)")
       for c in sc.get("choices", []):
           if not c.get("id"): err.append(f"{sid}: a choice has no id")
           elif c["id"] in ids_seen: err.append(f"{sid}: duplicate option id {c['id']}")
