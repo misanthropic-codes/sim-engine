@@ -1,0 +1,17 @@
+{
+  "speaker": "DEV",
+  "name": "Dev",
+  "color": "#c25a1c",
+  "bio": "Flatmate. Owns four speakers and one chair. Believes every sale is the last one.",
+  "poke": "{g:Bro|Yaar}. Have you seen this deal?",
+  "look": {
+    "skin": "#a8714b",
+    "shade": "#7f5234",
+    "hair": "#1a1013",
+    "style": "spiky",
+    "top": "#e07a2e",
+    "topD": "#b25a16",
+    "legs": "#3a4a6a",
+    "shoe": "#ffffff"
+  }
+}

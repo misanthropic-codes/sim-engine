@@ -1,0 +1,18 @@
+{
+  "speaker": "TARA",
+  "name": "Tara",
+  "color": "#2f7a5c",
+  "bio": "Flatmate. Runs the grocery spreadsheet. Has never paid a late fee in her life.",
+  "poke": "Did you log that in the sheet?",
+  "look": {
+    "skin": "#c68a5e",
+    "shade": "#9c6640",
+    "hair": "#2a1418",
+    "style": "bob",
+    "top": "#2f7a5c",
+    "topD": "#1f5640",
+    "legs": "#2a2a3a",
+    "shoe": "#f3e6d6",
+    "glasses": true
+  }
+}

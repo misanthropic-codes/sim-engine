@@ -1,0 +1,17 @@
+{
+ "speaker": "AARAV",
+ "name": "Aarav",
+ "color": "#4a5a78",
+ "bio": "Classmate. Calm, careful, reads the fine print before anyone else does.",
+ "poke": "Ek minute. Terms padhe?",
+ "art": {
+  "neutral": "neutral.svg",
+  "happy": "happy.svg",
+  "worried": "worried.svg",
+  "annoyed": "annoyed.svg",
+  "surprised": "surprised.svg",
+  "sad": "sad.svg",
+  "thinking": "thinking.svg",
+  "embarrassed": "embarrassed.svg"
+ }
+}

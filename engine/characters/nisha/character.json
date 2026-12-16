@@ -1,0 +1,17 @@
+{
+  "speaker": "NISHA",
+  "name": "Nisha",
+  "color": "#7a3e8a",
+  "bio": "Your team lead. Calm, direct, and somehow always has a pen.",
+  "poke": "Your standup notes were good today.",
+  "look": {
+    "skin": "#8d5a3b",
+    "shade": "#6a4029",
+    "hair": "#140c0f",
+    "style": "long",
+    "top": "#7a3e8a",
+    "topD": "#55286a",
+    "legs": "#2a2a3a",
+    "shoe": "#2a1820"
+  }
+}

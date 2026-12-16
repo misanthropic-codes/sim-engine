@@ -1,0 +1,17 @@
+{
+  "speaker": "MEHER",
+  "name": "Meher",
+  "color": "#a3306a",
+  "bio": "Best friend. Organises everything fun and remembers everyone's birthday.",
+  "poke": "Concert playlist is ready. Are you?",
+  "look": {
+    "skin": "#c68a5e",
+    "shade": "#9c6640",
+    "hair": "#2a1418",
+    "style": "curly",
+    "top": "#c0397a",
+    "topD": "#902a5b",
+    "legs": "#2a2a3a",
+    "shoe": "#f3e6d6"
+  }
+}

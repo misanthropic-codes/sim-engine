@@ -1,0 +1,17 @@
+{
+  "speaker": "MOM",
+  "name": "Ma",
+  "color": "#8a5a3c",
+  "remote": true,
+  "bio": "Calls at 9 AM sharp. Says 'only if you can' and means it.",
+  "look": {
+    "skin": "#c48a60",
+    "shade": "#9a6541",
+    "hair": "#1d1216",
+    "style": "bun",
+    "top": "#c0466b",
+    "topD": "#902a4b",
+    "legs": "#c0466b",
+    "shoe": "#6b3f27"
+  }
+}

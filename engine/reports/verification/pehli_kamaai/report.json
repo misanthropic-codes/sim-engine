@@ -1,0 +1,8298 @@
+{
+ "story": "pehli_kamaai",
+ "content_version": "pehli-kamaai-a-0.2",
+ "alpha_engine": "0.2.0",
+ "engine_version": "2.0",
+ "runs": 17,
+ "static": {
+  "scenes": 15,
+  "decision_scenes": 15,
+  "options": 45,
+  "scored_options": 43,
+  "unscored_options": [
+   "s5.gig_yes",
+   "s5.gig_no"
+  ],
+  "tags_used": [
+   "AD.learning",
+   "AD.revision",
+   "AD.shock",
+   "FT.adherence",
+   "FT.rule",
+   "IC.delay",
+   "IC.offer",
+   "IC.status",
+   "PL.future_income",
+   "PL.obligation",
+   "PL.recurring",
+   "RJ.affordability",
+   "RJ.leverage",
+   "VE.cost",
+   "VE.investigate",
+   "VE.redflag",
+   "VE.source",
+   "VE.terms"
+  ],
+  "tags_not_in_alpha": [],
+  "computed_tags_scored_as_choices": [
+   "AD.learning",
+   "FT.adherence",
+   "FT.rule"
+  ],
+  "process_rows": 17,
+  "alpha_catalogue": {
+   "rows": 61,
+   "loaded_ok": true,
+   "version": "mtm-v2@2026-10-15"
+  },
+  "backend_catalog_errors": []
+ },
+ "contract": {
+  "raw_events": 1813,
+  "raw_rejected_events": 1813,
+  "raw_rejection_reasons": {
+   "source: enum": 1813,
+   "venue: literal_error": 1813,
+   "event_type: enum": 1574,
+   "payload: value_error": 239
+  },
+  "our_event_types_not_in_alpha_allowlist": [
+   "avatar_chosen",
+   "choice_presented",
+   "episode_reflection",
+   "episode_started",
+   "money_received",
+   "morning_check",
+   "object_inspected",
+   "option_chosen",
+   "payment_declined",
+   "run_completed",
+   "run_started",
+   "scene_entered",
+   "scheduled_event",
+   "tag_observed"
+  ],
+  "adapted_valid": 824,
+  "adapted_invalid": [],
+  "unmapped_types": {
+   "avatar_chosen": 17,
+   "scene_entered": 252,
+   "episode_started": 51,
+   "morning_check": 176,
+   "tag_observed": 295,
+   "object_inspected": 11,
+   "scheduled_event": 170,
+   "choice_presented(non-story screen)": 17
+  }
+ },
+ "coverage": {
+  "options_total": 45,
+  "options_played": 45,
+  "options_never_played": [],
+  "decision_scenes_reached": 15,
+  "endings": {
+   "kept_thin": 11,
+   "late": 3,
+   "kept_with_savings": 3
+  },
+  "endings_defined": [
+   "kept_with_savings",
+   "kept_thin",
+   "late"
+  ]
+ },
+ "agreement": {
+  "note": "spec = independent recompute; repo = engine/tools/score.py",
+  "spec_vs_backend": {
+   "trait_rows": 102,
+   "identical_net_and_chances": 86,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "VE",
+     "spec": [
+      -1,
+      6
+     ],
+     "backend": [
+      -2,
+      6
+     ]
+    },
+    {
+     "run": 1,
+     "trait": "VE",
+     "spec": [
+      2,
+      6
+     ],
+     "backend": [
+      0,
+      6
+     ]
+    },
+    {
+     "run": 2,
+     "trait": "VE",
+     "spec": [
+      2,
+      6
+     ],
+     "backend": [
+      0,
+      6
+     ]
+    },
+    {
+     "run": 4,
+     "trait": "VE",
+     "spec": [
+      2,
+      6
+     ],
+     "backend": [
+      0,
+      6
+     ]
+    },
+    {
+     "run": 5,
+     "trait": "VE",
+     "spec": [
+      4,
+      6
+     ],
+     "backend": [
+      0,
+      6
+     ]
+    },
+    {
+     "run": 6,
+     "trait": "VE",
+     "spec": [
+      3,
+      6
+     ],
+     "backend": [
+      0,
+      6
+     ]
+    }
+   ]
+  },
+  "spec_vs_alpha": {
+   "trait_rows": 102,
+   "identical_net_and_chances": 93,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "VE",
+     "spec": [
+      -1,
+      6
+     ],
+     "alpha": [
+      0,
+      6
+     ]
+    },
+    {
+     "run": 4,
+     "trait": "VE",
+     "spec": [
+      2,
+      6
+     ],
+     "alpha": [
+      3,
+      6
+     ]
+    },
+    {
+     "run": 5,
+     "trait": "VE",
+     "spec": [
+      4,
+      6
+     ],
+     "alpha": [
+      5,
+      6
+     ]
+    },
+    {
+     "run": 7,
+     "trait": "VE",
+     "spec": [
+      4,
+      6
+     ],
+     "alpha": [
+      5,
+      6
+     ]
+    },
+    {
+     "run": 8,
+     "trait": "VE",
+     "spec": [
+      0,
+      6
+     ],
+     "alpha": [
+      1,
+      6
+     ]
+    },
+    {
+     "run": 10,
+     "trait": "VE",
+     "spec": [
+      3,
+      6
+     ],
+     "alpha": [
+      4,
+      6
+     ]
+    }
+   ]
+  },
+  "backend_vs_alpha": {
+   "trait_rows": 102,
+   "identical_net_and_chances": 86,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "VE",
+     "backend": [
+      -2,
+      6
+     ],
+     "alpha": [
+      0,
+      6
+     ]
+    },
+    {
+     "run": 1,
+     "trait": "VE",
+     "backend": [
+      0,
+      6
+     ],
+     "alpha": [
+      2,
+      6
+     ]
+    },
+    {
+     "run": 2,
+     "trait": "VE",
+     "backend": [
+      0,
+      6
+     ],
+     "alpha": [
+      2,
+      6
+     ]
+    },
+    {
+     "run": 4,
+     "trait": "VE",
+     "backend": [
+      0,
+      6
+     ],
+     "alpha": [
+      3,
+      6
+     ]
+    },
+    {
+     "run": 5,
+     "trait": "VE",
+     "backend": [
+      0,
+      6
+     ],
+     "alpha": [
+      5,
+      6
+     ]
+    },
+    {
+     "run": 6,
+     "trait": "VE",
+     "backend": [
+      0,
+      6
+     ],
+     "alpha": [
+      3,
+      6
+     ]
+    }
+   ]
+  },
+  "spec_vs_repo_score_py": {
+   "trait_rows": 102,
+   "identical_net_and_chances": 47,
+   "examples": [
+    {
+     "run": 0,
+     "trait": "VE",
+     "spec": [
+      -1,
+      6
+     ],
+     "repo": [
+      -1,
+      3
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "IC",
+     "spec": [
+      2,
+      3
+     ],
+     "repo": [
+      2,
+      2
+     ]
+    },
+    {
+     "run": 0,
+     "trait": "RJ",
+     "spec": [
+      1,
+      4
+     ],
+     "repo": [
+      1,
+      2
+     ]
+    },
+    {
+     "run": 1,
+     "trait": "VE",
+     "spec": [
+      2,
+      6
+     ],
+     "repo": [
+      2,
+      2
+     ]
+    },
+    {
+     "run": 1,
+     "trait": "IC",
+     "spec": [
+      1,
+      3
+     ],
+     "repo": [
+      1,
+      2
+     ]
+    },
+    {
+     "run": 1,
+     "trait": "RJ",
+     "spec": [
+      0,
+      3
+     ],
+     "repo": [
+      0,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "backend_skipped_rules": [],
+ "runs_detail": [
+  {
+   "run": 0,
+   "avatar": "m",
+   "ending": "kept_thin",
+   "balance": 0,
+   "decisions": 14,
+   "presented": 14,
+   "events": 101,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 7,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 3,
+      "score": 100.0,
+      "enough": false
+     },
+     "VE": {
+      "net": -1,
+      "chances": 6,
+      "score": 41.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 3,
+      "score": 100.0,
+      "enough": false
+     },
+     "VE": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "IC": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 2
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 3,
+      "chances": 3,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 6,
+      "score": 33.3,
+      "band": "low",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "b1f6bd2a-7ff1-44d6-97f6-a3fdf2c17115",
+   "person": "34fcb94c-e7bf-5e8a-8647-5fafc3e1085f",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 3,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "mixed",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 1,
+   "avatar": "f",
+   "ending": "kept_thin",
+   "balance": 2400,
+   "decisions": 14,
+   "presented": 14,
+   "events": 109,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 10,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 6,
+      "score": 66.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 1,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "36563a9c-7b3a-4b2c-8535-bedd7cd1471c",
+   "person": "ea90747f-0d3b-57fb-acaf-5c5b4b0f10ac",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 6,
+      "score": 66.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 2,
+   "avatar": "m",
+   "ending": "late",
+   "balance": 0,
+   "decisions": 14,
+   "presented": 14,
+   "events": 113,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 10,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -2,
+      "chances": 4,
+      "score": 25.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 6,
+      "score": 66.7,
+      "enough": true
+     },
+     "IC": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 2
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -2,
+      "chances": 4,
+      "score": 25.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 4,
+      "score": 75.0,
+      "enough": false
+     },
+     "IC": {
+      "net": -2,
+      "chances": 2,
+      "score": 0.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 2,
+      "score": 25.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 2,
+      "score": 25.0,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "band": "low",
+      "enough": false
+     },
+     "PL": {
+      "net": -2,
+      "chances": 4,
+      "score": 25.0,
+      "band": "low",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "band": "developing",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "band": "low",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "821d0f38-d74c-4c30-b284-c6aadd26fa7c",
+   "person": "c902acc7-f493-5295-bab7-66a3d3dbc485",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": -2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": -2,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 6,
+      "score": 66.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 3,
+   "avatar": "f",
+   "ending": "kept_thin",
+   "balance": 0,
+   "decisions": 14,
+   "presented": 14,
+   "events": 110,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 10,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 6,
+      "score": 33.3,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": -2,
+      "chances": 4,
+      "score": 25.0,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 2,
+      "score": 0.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 2
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "PL": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "band": "low",
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 6,
+      "score": 33.3,
+      "band": "low",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "band": "developing",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": -2,
+      "chances": 4,
+      "score": 25.0,
+      "band": "low",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "9124333e-1005-4f80-b3c4-6bbf41c19cf5",
+   "person": "62364224-e4a9-5f02-a30a-8c5da0f9d03e",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 6,
+      "score": 33.3,
+      "band": "needs_work",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": -2,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 4,
+   "avatar": "m",
+   "ending": "kept_thin",
+   "balance": 1500,
+   "decisions": 14,
+   "presented": 14,
+   "events": 103,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 7,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 6,
+      "score": 66.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 4,
+      "score": 75.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 1,
+      "score": 100.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "8915bb97-14e9-4931-bdc4-c1d9743d300a",
+   "person": "b213b49b-badb-5384-bfdd-aed139b159bb",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 0,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 5,
+   "avatar": "f",
+   "ending": "late",
+   "balance": 0,
+   "decisions": 13,
+   "presented": 13,
+   "events": 103,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 8,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 6,
+      "score": 83.3,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 1,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "69d7b5e4-e01c-4d10-bd6b-e92a4a54f275",
+   "person": "ad115570-f720-5559-96b0-a2abff0ebd93",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 6,
+   "avatar": "m",
+   "ending": "kept_thin",
+   "balance": 200,
+   "decisions": 13,
+   "presented": 13,
+   "events": 103,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 9,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 5,
+      "score": 80.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 1,
+      "score": 100.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "0fe84364-3ce8-4c19-ba62-0a11393f35b9",
+   "person": "74f2c39c-e5eb-5141-8e83-2b9693a695d7",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 7,
+   "avatar": "f",
+   "ending": "kept_thin",
+   "balance": 1301,
+   "decisions": 14,
+   "presented": 14,
+   "events": 108,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 7,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 6,
+      "score": 83.3,
+      "enough": true
+     },
+     "IC": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "IC": {
+      "net": -1,
+      "chances": 2,
+      "score": 25.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "band": "low",
+      "enough": false
+     },
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "5f2bcb63-4f4d-4f36-a3f4-1b64c85cec44",
+   "person": "f1b14595-df29-55a0-a192-0aaf86a19456",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 8,
+   "avatar": "m",
+   "ending": "late",
+   "balance": 0,
+   "decisions": 14,
+   "presented": 14,
+   "events": 109,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 8,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": -2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 1,
+      "score": 0.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 2,
+      "chances": 2
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "PL": {
+      "net": -2,
+      "chances": 3,
+      "score": 16.7,
+      "band": "low",
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 6,
+      "score": 33.3,
+      "band": "low",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "band": "developing",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "band": "steady",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "abdb7e72-7fe0-4040-9bcc-f0f905156dec",
+   "person": "a450c7d7-a0b8-5648-83b4-af59208df5b2",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 2,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 3
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": -2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 1,
+      "chances": 6,
+      "score": 58.3,
+      "band": "mixed",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 0,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 9,
+   "avatar": "f",
+   "ending": "kept_thin",
+   "balance": 201,
+   "decisions": 14,
+   "presented": 14,
+   "events": 112,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 7,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "enough": true
+     },
+     "IC": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 5,
+      "score": 80.0,
+      "enough": true
+     },
+     "IC": {
+      "net": -1,
+      "chances": 2,
+      "score": 25.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 1,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "band": "low",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "band": "steady",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "abb87bc0-4505-450c-8563-201f727bc68f",
+   "person": "996c0acc-bdf7-52ea-9d04-18d89ac38d6f",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 10,
+   "avatar": "m",
+   "ending": "kept_thin",
+   "balance": 2652,
+   "decisions": 14,
+   "presented": 14,
+   "events": 105,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 11,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 3,
+      "score": 100.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 1,
+      "score": 0.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "band": "developing",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "band": "low",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "47378be3-803e-485e-b3c3-9d01bbaddd2a",
+   "person": "954fe2a2-88b3-5a30-9df9-9254a4e98d40",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": -1,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 6,
+      "score": 83.3,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 11,
+   "avatar": "f",
+   "ending": "kept_thin",
+   "balance": 300,
+   "decisions": 14,
+   "presented": 14,
+   "events": 106,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 6,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 6,
+      "score": 66.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "VE": {
+      "net": 2,
+      "chances": 4,
+      "score": 75.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 2
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": -2,
+      "chances": 6,
+      "score": 33.3,
+      "band": "low",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "3404c8c3-1d0d-42f5-9088-47c5ca85d86b",
+   "person": "f17a2582-f535-52c0-8bfb-ec2e9f34cdc4",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": -1,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 12,
+   "avatar": "m",
+   "ending": "kept_thin",
+   "balance": 100,
+   "decisions": 13,
+   "presented": 13,
+   "events": 102,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 8,
+   "credits": 1,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 6,
+      "score": 75.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "VE": {
+      "net": 3,
+      "chances": 3,
+      "score": 100.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 1,
+      "score": 50.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "174389c7-522f-4ea6-b646-c0713f21d87c",
+   "person": "aea89f5a-b201-59a7-a548-456a8f2322c4",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 1,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 6,
+      "score": 83.3,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 13,
+   "avatar": "f",
+   "ending": "kept_thin",
+   "balance": 0,
+   "decisions": 14,
+   "presented": 14,
+   "events": 110,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 8,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 6,
+      "score": 83.3,
+      "enough": true
+     },
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "IC": {
+      "net": 0,
+      "chances": 2,
+      "score": 50.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     },
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": 37.5,
+      "band": "developing",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 4,
+      "score": 62.5,
+      "band": "steady",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": 75.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": 33.3,
+      "band": "low",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "09ba3802-7178-471c-8832-19502c0ff63a",
+   "person": "db6cdc8e-1607-5c26-b349-35bb0f2db270",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": -1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": -1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": -1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 3
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": -1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 1,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": -1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 14,
+   "avatar": "m",
+   "ending": "kept_with_savings",
+   "balance": 4300,
+   "decisions": 14,
+   "presented": 14,
+   "events": 106,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 6,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 5,
+      "score": 100.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 1,
+      "score": 100.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "f53bd23f-025f-491c-a83c-545fdebf5e67",
+   "person": "746628f6-8608-5e97-9afc-9231d05eddf9",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 15,
+   "avatar": "f",
+   "ending": "kept_with_savings",
+   "balance": 4300,
+   "decisions": 14,
+   "presented": 14,
+   "events": 106,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 6,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 5,
+      "score": 100.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 1,
+      "score": 100.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "a8e4df8b-0ecc-4197-8de8-2e141392f38a",
+   "person": "488e8a19-5096-5973-9b77-b521c9205711",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 2,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 4,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  },
+  {
+   "run": 16,
+   "avatar": "m",
+   "ending": "kept_with_savings",
+   "balance": 4300,
+   "decisions": 14,
+   "presented": 14,
+   "events": 107,
+   "problems": [],
+   "ledger_ok": true,
+   "payments": 7,
+   "credits": 2,
+   "spec": {
+    "tags": {
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "repo": {
+    "tags": {
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 5,
+      "score": 100.0,
+      "enough": true
+     },
+     "IC": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 1,
+      "score": 100.0,
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "enough": false
+     }
+    }
+   },
+   "backend": {
+    "tags": {
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.cost": {
+      "net": -1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 0,
+      "chances": 2
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": 83.3,
+      "band": "strong",
+      "enough": false
+     },
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": 87.5,
+      "band": "strong",
+      "enough": false
+     },
+     "VE": {
+      "net": 0,
+      "chances": 6,
+      "score": 50.0,
+      "band": "steady",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": 66.7,
+      "band": "strong",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": 100.0,
+      "band": "strong",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": 50.0,
+      "band": "steady",
+      "enough": false
+     }
+    },
+    "skipped": []
+   },
+   "attempt_id": "de7a768d-c8ea-417d-a454-b5b0a45243c8",
+   "person": "a7c460b3-b718-50af-b85e-021acaba3a8c",
+   "alpha": {
+    "tags": {
+     "AD.learning": {
+      "net": 0,
+      "chances": 1
+     },
+     "AD.revision": {
+      "net": -1,
+      "chances": 1
+     },
+     "AD.shock": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.adherence": {
+      "net": 1,
+      "chances": 1
+     },
+     "FT.rule": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.delay": {
+      "net": 1,
+      "chances": 1
+     },
+     "IC.offer": {
+      "net": 0,
+      "chances": 1
+     },
+     "IC.status": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.future_income": {
+      "net": 1,
+      "chances": 1
+     },
+     "PL.obligation": {
+      "net": 1,
+      "chances": 2
+     },
+     "PL.recurring": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.affordability": {
+      "net": 1,
+      "chances": 1
+     },
+     "RJ.leverage": {
+      "net": 0,
+      "chances": 2
+     },
+     "VE.cost": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.investigate": {
+      "net": 2,
+      "chances": 2
+     },
+     "VE.redflag": {
+      "net": 0,
+      "chances": 1
+     },
+     "VE.source": {
+      "net": 1,
+      "chances": 1
+     },
+     "VE.terms": {
+      "net": 1,
+      "chances": 1
+     }
+    },
+    "traits": {
+     "IC": {
+      "net": 2,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "PL": {
+      "net": 3,
+      "chances": 4,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "VE": {
+      "net": 5,
+      "chances": 6,
+      "score": 91.7,
+      "band": "strong",
+      "enough": true
+     },
+     "RJ": {
+      "net": 1,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "FT": {
+      "net": 2,
+      "chances": 2,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     },
+     "AD": {
+      "net": 0,
+      "chances": 3,
+      "score": null,
+      "band": "not_enough",
+      "enough": false
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "speaker": "KABIR",
+  "name": "Kabir",
+  "color": "#b8451f",
+  "bio": "Roommate. Has seven shopping apps and believes every sale is the last one.",
+  "poke": "{g:Bhai|Yaar}, there's a flash sale. There is always a flash sale.",
+  "look": {
+    "skin": "#a8714b",
+    "shade": "#7f5234",
+    "hair": "#1a1013",
+    "style": "spiky",
+    "top": "#d9632a",
+    "topD": "#a8461a",
+    "legs": "#3a4a6a",
+    "shoe": "#ffffff"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "speaker": "YOU",
+  "name": "You",
+  "bio": "The player.",
+  "look": {
+    "skin": "#b47a52",
+    "shade": "#8a5a3a",
+    "hair": "#241418",
+    "style": "swoop",
+    "top": "#6b4a7a",
+    "topD": "#4a3058",
+    "legs": "#2a2a3a",
+    "shoe": "#1a1013"
+  }
+}

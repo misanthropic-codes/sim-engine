@@ -1,0 +1,52 @@
+
+/* ================= measurement: every meaningful action becomes one event =================
+   Rows follow the backend's behaviour_events table (event_id, attempt_id, session_id,
+   client_seq, event_type, scene_id, option_id, sim_day, occurred_at, content_version,
+   schema_version, venue, payload, options_rendered). The client never scores: it reports
+   what was shown and what was chosen; the server maps option ids to micro-tags and scores.
+   tag_observed events are the story's own notes, sent as hints for checking, not scores.
+   ponytail: event names are provisional until matched to alpha_engine.contracts.events. */
+const MEAS={file:"ghar-wapsi",content_version:"ghar-wapsi-setB-demo-0.4",schema_version:"be-1",source:"webgame",venue:"web",max:4000};
+const SESSION=(crypto.randomUUID?crypto.randomUUID():String(Date.now()));
+function rid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function run(){const s=S();if(!s.run){s.run={attempt_id:rid(),seq:0,started:new Date().toISOString(),walk:0,taps:0,skips:0}}if(!s.events)s.events=[];return s.run}
+function emit(type,f){const s=S(),r=run();f=f||{};
+ const e={event_id:rid(),source:MEAS.source,uuid:"demo-player",attempt_id:r.attempt_id,session_id:SESSION,client_seq:++r.seq,event_type:type,
+  scene_id:f.scene_id!==undefined?f.scene_id:(s.node||null),option_id:f.option_id||null,step_no:f.step_no!==undefined?f.step_no:null,sim_day:s.d||null,
+  occurred_at:new Date().toISOString(),content_version:MEAS.content_version,schema_version:MEAS.schema_version,venue:MEAS.venue,
+  payload:f.payload||{},consent_version:null,measurement_version:null,options_rendered:f.options_rendered||null};
+ s.events.push(e);if(s.events.length>MEAS.max)s.events.splice(0,s.events.length-MEAS.max);return e}
+function optionId(n,c){const i=(n.choices||[]).indexOf(c);return c.id||`o${i}`}
+const CP={node:null,at:0,gateAt:0,walk0:0};
+function presentChoices(n){const s=S();if(CP.node===s.node)return;CP.node=s.node;CP.at=performance.now();
+ const vis=(n.choices||[]).filter(c=>!c.if||c.if(s));
+ emit("choice_presented",{options_rendered:vis.map(c=>({option_id:optionId(n,c),label:val(c.t,s),cost:c.cost?val(c.cost,s):0})),
+  payload:{question:val(n.q,s)||null,kind:n.ui?`screen:${n.ui}`:APP[s.node]?`app:${APP[s.node]}`:"talk",balance:s.bal,
+   walked_tiles:CP.gateAt?+(run().walk-CP.walk0).toFixed(1):0,ms_on_your_turn_before_opening:CP.gateAt?Math.round(performance.now()-CP.gateAt):0}})}
+function chose(n,c,extra){const s=S();emit("option_chosen",{option_id:optionId(n,c),payload:{label:val(c.t,s),cost:c.cost?val(c.cost,s):0,ms_to_decide:CP.at?Math.round(performance.now()-CP.at):null,balance_before:s.bal,...(extra||{})}});CP.node=null;CP.gateAt=0}
+// money, scheduled events and the story's own observations come straight from the engine
+window.GW_HOOK=(k,d)=>{
+ if(k==="pay")emit("payment_confirmed",{payload:{amount:d.amt,label:d.label,category:d.cat||null,fee:d.fee||0,balance_before:d.b,balance_after:d.a}});
+ else if(k==="decline")emit("payment_declined",{payload:{amount:d.amt,label:d.label,category:d.cat||null,balance:d.b}});
+ else if(k==="credit")emit("money_received",{payload:{amount:d.amt,label:d.label||null,balance_after:d.a}});
+ else if(k==="tag")emit("tag_observed",{payload:{tag:d.t,note:d.note,hint_only:true}});
+ else if(k==="sched")emit("scheduled_event",{payload:{kind:d.k,day:d.d,time:G.clock(d.d,d.m)}})};
+function dataSummary(){const s=S(),ev=s.events||[];const by={};ev.forEach(e=>by[e.event_type]=(by[e.event_type]||0)+1);
+ const tags={};ev.filter(e=>e.event_type==="tag_observed").forEach(e=>{(tags[e.payload.tag]=tags[e.payload.tag]||[]).push(e.payload.note)});
+ const choices=ev.filter(e=>e.event_type==="option_chosen");const times=choices.map(e=>e.payload.ms_to_decide).filter(x=>x!=null);
+ return {by,tags,choices:choices.length,median_ms:times.length?times.sort((a,b)=>a-b)[Math.floor(times.length/2)]:null}}
+function exportBundle(){const s=S(),r=run();return {run:{attempt_id:r.attempt_id,content_version:MEAS.content_version,schema_version:MEAS.schema_version,started_at:r.started,exported_at:new Date().toISOString(),node:s.node,day:s.d,balance:s.bal,ending:s.f.arrival||null},events:s.events||[]}}
+function openData(){clearTimeout(timer);const s=S(),sm=dataSummary(),ev=(s.events||[]).slice(-60).reverse();
+ const fam=t=>({PL:"Planning",VE:"Checking before paying",IC:"Impulse control",RJ:"Risk and credit",FT:"Follow-through",AD:"Adapting"})[t.split(".")[0]]||t;
+ openSheet(`<h3>Collected data</h3><p class="hint">What this run would send to the backend: ${(s.events||[]).length} events, ${sm.choices} decisions${sm.median_ms?`, median ${Math.round(sm.median_ms/1000)}s to decide`:""}. Scores are worked out by the server from the option ids; the tag notes below are the story's own hints.</p>
+ <div class="dtabs"><button type="button" class="dt on" data-t="sum">Summary</button><button type="button" class="dt" data-t="tags">Micro-tags</button><button type="button" class="dt" data-t="ev">Events</button><button type="button" class="dt" data-t="json">JSON</button></div>
+ <div class="dpane" data-p="sum">${Object.entries(sm.by).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><span>${v}</span></div>`).join("")||"<p>No events yet.</p>"}</div>
+ <div class="dpane" data-p="tags" hidden>${Object.entries(sm.tags).sort().map(([t,ns])=>`<div class="dtag"><b>${esc(t)}</b> <small>${esc(fam(t))}</small><ul>${ns.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")||"<p>No micro-tags observed yet.</p>"}</div>
+ <div class="dpane" data-p="ev" hidden><div class="devs">${ev.map(e=>`<div class="dev"><span class="dn">#${e.client_seq}</span><b>${esc(e.event_type)}</b><span>${esc(e.scene_id||"")}${e.option_id?" · "+esc(e.option_id):""} · Day ${e.sim_day||"-"}</span><code>${esc(JSON.stringify(e.payload).slice(0,160))}</code></div>`).join("")}</div></div>
+ <div class="dpane" data-p="json" hidden><textarea readonly class="djson">${esc(JSON.stringify(exportBundle(),null,1))}</textarea></div>
+ <div class="btns"><button class="ghost" data-dl type="button">Download JSON</button><button class="go" data-x type="button">Back to the game</button></div>`,el=>{
+  el.querySelectorAll(".dt").forEach(b=>b.onclick=()=>{el.querySelectorAll(".dt").forEach(x=>x.classList.toggle("on",x===b));el.querySelectorAll(".dpane").forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
+  el.querySelector("[data-dl]").onclick=async()=>{const json=JSON.stringify(exportBundle(),null,1),fn=`${MEAS.file}-run-${run().attempt_id.slice(0,8)}.json`;
+   try{const d=window.claude&&window.claude.use?await window.claude.use("downloads"):null;if(d){await d.save({filename:fn,data:json});toast("Saved the run's data");return}}catch(err){toast("Download cancelled");return}
+   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([json],{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("Downloading the run's data")}catch(err){toast("Download isn't available here: copy it from the JSON tab")}};
+  el.querySelector("[data-x]").onclick=()=>{closeSheet();if(mode==="play")play()}})}

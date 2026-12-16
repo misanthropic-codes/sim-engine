@@ -1,0 +1,17 @@
+{
+  "speaker": "PAPA",
+  "name": "Papa",
+  "color": "#5a4a2a",
+  "remote": true,
+  "bio": "Calls on Sundays. Sends the allowance on the 1st and a forward about saving on the 2nd.",
+  "look": {
+    "skin": "#b07a50",
+    "shade": "#86583a",
+    "hair": "#5a5050",
+    "style": "swoop",
+    "top": "#e9e2d6",
+    "topD": "#c9b48e",
+    "legs": "#5a4a3a",
+    "shoe": "#3a2a2a"
+  }
+}

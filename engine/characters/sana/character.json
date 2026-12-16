@@ -1,0 +1,18 @@
+{
+  "speaker": "SANA",
+  "name": "Sana",
+  "color": "#2f6f8a",
+  "bio": "Senior who runs the campus tutoring group. Pays on time, expects the same.",
+  "poke": "Saturday batch is at ten. Don't be late.",
+  "look": {
+    "skin": "#8d5a3b",
+    "shade": "#6a4029",
+    "hair": "#140c0f",
+    "style": "bun",
+    "top": "#2f6f8a",
+    "topD": "#1f5066",
+    "legs": "#2a2a3a",
+    "shoe": "#2a1820",
+    "glasses": true
+  }
+}
