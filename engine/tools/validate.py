@@ -5,10 +5,10 @@ usage: python3 engine/tools/validate.py              (every story)
 import glob, json, os, sys
 import pack as packlib
 CATALOG = {"PL.allocation", "PL.buffer", "PL.obligation", "PL.recurring", "PL.liquidity", "PL.future_income",
-           "VE.cost", "VE.terms", "VE.investigate", "VE.source", "VE.redflag",
+           "VE.cost", "VE.terms", "VE.investigate", "VE.source", "VE.redflag", "VE.proportion",
            "IC.status", "IC.offer", "IC.restraint", "IC.delay",
-           "RJ.leverage", "RJ.affordability", "RJ.loss_response",
-           "FT.rule", "FT.adherence",
+           "RJ.leverage", "RJ.affordability", "RJ.loss_response", "RJ.understanding",
+           "FT.rule", "FT.adherence", "FT.delay",
            "AD.revision", "AD.sunk_cost", "AD.shock", "AD.learning"}
 ROOMS = {"bedroom", "kitchen", "living", "rooftop", "balcony", "street", "cafe", "shop", "home"}
 OBJECTS = {"laptop", "menu", "counter", "window"}
@@ -42,12 +42,17 @@ def check(name):
       if not nx: return []
       if isinstance(nx, str): return [nx]
       return [r["go"] for r in nx]
-  def walk_effects(effs, where):
+  def walk_effects(effs, where, auto_ok=False):
       for e in effs or []:
           if "schedule" in e and e["schedule"] not in events: err.append(f"{where}: unknown event {e['schedule']}")
           if "cancel" in e and e["cancel"] not in events: err.append(f"{where}: unknown event {e['cancel']}")
           if "tag" in e and e["tag"] not in CATALOG: err.append(f"{where}: tag {e['tag']} not in catalog")
-          for k in ("then", "else", "on_ok", "on_fail"): walk_effects(e.get(k), where)
+          if "settle" in e:
+              for ev in e.get("evidence", []):
+                  if ev["tag"] not in CATALOG: err.append(f"{where}: settle evidence tag {ev['tag']} not in catalog")
+                  if ev["score"] not in (-1, 0, 1): err.append(f"{where}: settle score must be -1, 0 or 1")
+          if "pay" in e and not auto_ok and "on_fail" not in e: warn.append(f"{where}: automatic charge '{e.get('label')}' has no on_fail (a short balance skips it silently)")
+          for k in ("then", "else", "on_ok", "on_fail"): walk_effects(e.get(k), where, auto_ok)
   for s in p["meta"]["start"].get("schedule", []):
       if s not in events: err.append(f"start: unknown event {s}")
   for e in p.get("schedule", []): walk_effects(e.get("then"), "event " + e["id"]); walk_effects(e.get("else"), "event " + e["id"])
@@ -74,6 +79,9 @@ def check(name):
               if t["tag"] not in CATALOG: err.append(f"{sid}.{c['id']}: tag {t['tag']} not in catalog")
           walk_effects(c.get("effects"), f"{sid}.{c.get('id')}")
           for t in targets(c.get("next") or sc.get("next_after_choice")): reach.add(t)
+      ch = sc.get("choices") or []
+      if ch and all(c.get("cost") not in (None, 0) for c in ch if c.get("if") is None) and any(c.get("cost") not in (None, 0) for c in ch) and not [c for c in ch if c.get("cost") in (None, 0)]:
+          warn.append(f"{sid}: no free option at all (softlock risk)")
       for t in targets(sc.get("next")): reach.add(t)
       if not sc.get("choices") and not sc.get("next") and not sc.get("ui"): err.append(f"{sid}: dead end (no choices, no next)")
   for t in reach:

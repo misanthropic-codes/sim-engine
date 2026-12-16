@@ -1120,12 +1120,12 @@ function awaitPlayer(n) {
 }
 function finishChoice(n, c) {
   const s = S();
-  chose(n, c);
   if (n.after) n.after(s);
   const label = val(c.t, s);
   const speak = !APP[s.node] && !n.ui && !(c.cost && val(c.cost, s) > 0);
   if (c.t && label !== "Continue") G.push("me", label, null, speak ? 0 : 1);
   if (c.do) c.do(s);
+  chose(n, c); // after the effects, so the facts it reports are the state the scoring conditions read
   if (c.say) {
     for (const [sp, tx] of c.say) {
       if (sp === "-") G.push("scene", tx);
