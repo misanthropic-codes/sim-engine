@@ -5,10 +5,10 @@ usage: python3 engine/tools/validate.py              (every story)
 import glob, json, os, sys
 import pack as packlib
 CATALOG = {"PL.allocation", "PL.buffer", "PL.obligation", "PL.recurring", "PL.liquidity", "PL.future_income",
-           "VE.cost", "VE.terms", "VE.investigate", "VE.source", "VE.redflag",
+           "VE.cost", "VE.terms", "VE.investigate", "VE.source", "VE.redflag", "VE.proportion",
            "IC.status", "IC.offer", "IC.restraint", "IC.delay",
-           "RJ.leverage", "RJ.affordability", "RJ.loss_response",
-           "FT.rule", "FT.adherence",
+           "RJ.leverage", "RJ.affordability", "RJ.loss_response", "RJ.understanding",
+           "FT.rule", "FT.adherence", "FT.delay",
            "AD.revision", "AD.sunk_cost", "AD.shock", "AD.learning"}
 ROOMS = {"bedroom", "kitchen", "living", "rooftop", "balcony", "street", "cafe", "shop", "home"}
 OBJECTS = {"laptop", "menu", "counter", "window"}
